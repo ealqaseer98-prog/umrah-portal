@@ -22,13 +22,15 @@ export function ProtectedRoute({ children, role }) {
 export function AppShell({ title, nav, children }) {
   const { displayName, role, campaign, signOut } = useAuth();
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const doSignOut = async () => {
     await signOut();
     navigate("/login", { replace: true });
   };
   return (
     <div className="shell">
-      <aside className="side">
+      {menuOpen && <div className="side-backdrop" onClick={() => setMenuOpen(false)} />}
+      <aside className={"side" + (menuOpen ? " open" : "")}>
         <div className="brand">
           <div className="emblem">✦</div>
           <div>
@@ -38,7 +40,7 @@ export function AppShell({ title, nav, children }) {
         </div>
         <nav>
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} end className={({ isActive }) => (isActive ? "active" : "")}>
+            <NavLink key={n.to} to={n.to} end onClick={() => setMenuOpen(false)} className={({ isActive }) => (isActive ? "active" : "")}>
               <span>{n.icon}</span>
               <span>{n.label}</span>
             </NavLink>
@@ -54,7 +56,10 @@ export function AppShell({ title, nav, children }) {
       </aside>
       <div className="main">
         <div className="topbar">
-          <div className="pagetitle">{title}</div>
+          <div className="topbar-start">
+            <button className="menu-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="القائمة">☰</button>
+            <div className="pagetitle">{title}</div>
+          </div>
           <button className="btn btn-ghost btn-sm" onClick={doSignOut}>خروج</button>
         </div>
         <div className="content">{children}</div>

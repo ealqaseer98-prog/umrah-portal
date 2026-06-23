@@ -80,6 +80,8 @@ input,select,textarea{font-family:inherit}
 .side .who b{color:#fff;display:block;font-size:13.5px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.topbar-start{display:flex;align-items:center;gap:12px;min-width:0}
+.menu-btn{display:none;background:none;border:none;font-size:23px;color:var(--navy);padding:2px 6px;line-height:1}
 .topbar .pagetitle{font-size:18px;font-weight:800;color:var(--navy)}
 .content{padding:24px 26px;flex:1;overflow-y:auto}
 
@@ -146,8 +148,34 @@ tr:hover td{background:#fafbfc}
 .choice{display:flex;gap:12px;flex-wrap:wrap}
 .choice .opt{flex:1;min-width:150px;border:1.6px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-weight:700;font-size:15px;color:var(--ink);background:#fff;cursor:pointer}
 .choice .opt.sel{border-color:var(--red);background:var(--red-l);color:var(--red-d)}
-@media (max-width:760px){
-  .side{display:none}
-  .stats{grid-template-columns:1fr 1fr}
+/* ---------- responsive / mobile ---------- */
+@media (max-width:860px){
+  /* sidebar -> slide-in drawer from the right (RTL) */
+  .menu-btn{display:flex;align-items:center}
+  .side{position:fixed;top:0;right:0;width:264px;max-width:84vw;
+    transform:translateX(100%);transition:transform .25s ease;
+    z-index:50;box-shadow:-12px 0 30px rgba(0,0,0,.18)}
+  .side.open{transform:translateX(0)}
+  .side-backdrop{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:40}
+
+  .topbar{height:58px;padding:0 14px}
+  .topbar .pagetitle{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .content{padding:16px 14px}
+
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:14px}
+  .stat b{font-size:23px}
   .grid2,.grid3,.dl{grid-template-columns:1fr}
+  .choice{flex-direction:column}
+  .choice .opt{min-width:0}
+  .row-actions{flex-direction:column}
+  .row-actions .btn{width:100%}
+
+  .auth-card{padding:26px 20px}
+  .auth-card.wide{max-width:100%}
+  .auth-top{padding:0 16px}
+  .auth-top h1{font-size:17px}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
 }
